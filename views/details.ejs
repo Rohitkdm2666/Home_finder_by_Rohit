@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home Details</title>
+  <style>
+    .home-details-page {
+      background: linear-gradient(135deg, #6e8efb, #a777e3);
+      min-height: 100vh;
+      padding: 40px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .home-details-page .details-container {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .home-details-page .details-container:hover {
+      transform: scale(1.02);
+    }
+
+    .home-details-page .image-box {
+      width: 100%;
+      height: 260px;
+      background-color: #ccc;
+      overflow: hidden;
+    }
+
+    .home-details-page .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .home-details-page .content {
+      padding: 25px 20px;
+      text-align: center;
+    }
+
+    .home-details-page h1 {
+      font-size: 28px;
+      color: #1e3a8a;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .home-details-page p {
+      font-size: 17px;
+      color: #444;
+      margin: 10px 0;
+      line-height: 1.5;
+    }
+
+    .home-details-page p strong {
+      color: #222;
+    }
+
+    .home-details-page a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 22px;
+      background-color: #007BFF;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      font-size: 16px;
+    }
+
+    .home-details-page a:hover {
+      background-color: #0056b3;
+    }
+
+    @media (max-width: 500px) {
+      .home-details-page h1 {
+        font-size: 22px;
+      }
+
+      .home-details-page p {
+        font-size: 15px;
+      }
+
+      .home-details-page .details-container {
+        max-width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <div class="home-details-page">
+    <div class="details-container">
+      <div class="image-box">
+        <% if (home.image) { %>
+          <img src="/uploads/<%= home.image %>" alt="<%= home.property_name %>">
+        <% } else { %>
+          <img src="https://via.placeholder.com/480x260?text=No+Image" alt="No Image Available">
+        <% } %>
+      </div>
+      <div class="content">
+        <h1>🏡 <%= home.property_name %> Details</h1>
+        <p><strong>Price:</strong> $<%= home.price %></p>
+        <p><strong>Owner:</strong> <%= home.owner %></p>
+        <p><strong>Size:</strong> <%= home.size %> sq.ft</p>
+        <p><strong>Locality:</strong> <%= home.locality %></p>
+
+        <a href="/home/showhome">🔙 Back to Home Listings</a>
+      </div>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
